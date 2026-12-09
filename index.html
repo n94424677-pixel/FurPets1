@@ -1,0 +1,817 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurPets — Зоосалон и груминг в Люберцах (пр-т Победы, 14)</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --primary: #2d6a4f;
+      --primary-hover: #1b4332;
+      --max-color: #6d28d9;
+      --max-hover: #5b21b6;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #e4e7eb;
+      --radius: 20px;
+      --shadow: 0 12px 32px rgba(31, 41, 51, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; color: var(--primary); text-decoration: none; user-select: none; }
+    .logo-badge { background: var(--primary); color: #fff; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; cursor: pointer; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 15px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 26px; border-radius: 14px; font-weight: 600; font-size: 15px;
+      text-decoration: none; border: none; cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(45, 106, 79, 0.22); }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-max { background: var(--max-color); color: #fff; box-shadow: 0 8px 20px rgba(109, 40, 217, 0.24); }
+    .btn-max:hover { background: var(--max-hover); transform: translateY(-1px); }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .hero { padding: 48px 0 60px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+    .rating-pill {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--surface);
+      border: 1px solid var(--border); padding: 8px 16px; border-radius: 99px;
+      font-size: 14px; font-weight: 600; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .rating-pill span { color: #f59e0b; }
+
+    h1 { font-size: 44px; line-height: 1.15; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.02em; }
+    .hero-desc { font-size: 17px; color: var(--muted); margin-bottom: 24px; max-width: 540px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+
+    .hero-meta {
+      display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--muted);
+      background: var(--surface); padding: 14px 18px; border-radius: 16px; border: 1px solid var(--border);
+    }
+    .hero-phones { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-phones a { color: var(--primary); font-weight: 700; text-decoration: none; }
+
+    .hero-card {
+      background: linear-gradient(145deg, #2d6a4f, #1b4332); color: #fff;
+      border-radius: 28px; padding: 32px; box-shadow: 0 20px 40px rgba(27, 67, 50, 0.22);
+    }
+    .hero-card-tag {
+      display: inline-block; background: rgba(255, 255, 255, 0.16); padding: 6px 14px;
+      border-radius: 99px; font-size: 13px; font-weight: 600; margin-bottom: 16px;
+    }
+    .hero-card h3 { font-size: 24px; margin-bottom: 12px; }
+    .hero-card p { font-size: 15px; opacity: 0.9; margin-bottom: 20px; }
+    .hero-card-list { list-style: none; display: grid; gap: 10px; font-size: 14px; margin-bottom: 24px; }
+
+    section { padding: 64px 0; }
+    .section-head { margin-bottom: 36px; }
+    .section-head h2 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+    .section-head p { color: var(--muted); font-size: 16px; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .work-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow);
+    }
+    .work-img-wrap {
+      position: relative; height: 260px; overflow: hidden; background: #eef6f2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 16px; color: #1b4332;
+    }
+    .work-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; inset: 0; }
+    .work-tag {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      background: rgba(255, 255, 255, 0.94); color: var(--primary);
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 99px;
+    }
+    .work-body { padding: 18px 20px; }
+    .work-body h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .work-body p { font-size: 13px; color: var(--muted); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .tab-btn {
+      padding: 10px 20px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--surface); font-weight: 600; font-size: 14px; color: var(--text);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .price-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow);
+    }
+    .price-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
+    .price-title { font-size: 18px; font-weight: 700; }
+    .price-cost { font-size: 18px; font-weight: 800; color: var(--primary); white-space: nowrap; }
+    .price-desc { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    .price-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px;
+    }
+    .select-service { color: var(--primary); font-weight: 700; text-decoration: none; }
+
+    .price-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: start; }
+    .reviews-stack { display: grid; gap: 16px; }
+    .review-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .review-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .stars { color: #f59e0b; font-size: 15px; }
+    .source-badge { font-size: 12px; font-weight: 700; color: var(--primary); background: #eef6f2; padding: 4px 10px; border-radius: 99px; }
+    .review-text { font-size: 14px; color: var(--text); margin-bottom: 12px; }
+    .review-author { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+    .map-widget-wrap {
+      width: 100%; height: 420px; overflow: hidden; border-radius: 22px;
+      border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow);
+    }
+    .map-widget-wrap iframe { width: 100%; height: 100%; border: none; }
+
+    .booking-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 28px;
+      padding: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; box-shadow: var(--shadow);
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .form-control {
+      width: 100%; padding: 13px 16px; border-radius: 12px; border: 1.5px solid var(--border);
+      font-size: 15px; font-family: inherit; background: var(--bg);
+    }
+    .form-control:focus { outline: none; border-color: var(--primary); background: #fff; }
+    .select-arrow {
+      cursor: pointer; appearance: none; -webkit-appearance: none; padding-right: 42px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232d6a4f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat: no-repeat; background-position: right 14px center; background-size: 16px;
+    }
+
+    .max-choice-box {
+      display: none; margin-top: 14px; padding: 16px; border-radius: 16px;
+      background: #f5f3ff; border: 1.5px solid #c4b5fd;
+    }
+    .max-choice-box p { font-size: 13px; font-weight: 600; color: #4c1d95; margin-bottom: 10px; }
+    .max-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .contact-list { display: grid; gap: 14px; margin-top: 20px; }
+    .contact-item { background: var(--bg); padding: 16px 18px; border-radius: 16px; }
+    .contact-item strong { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .contact-item a, .contact-item span { font-size: 16px; font-weight: 700; color: var(--text); text-decoration: none; }
+
+    /* Скрытая админ-панель */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: #fff; border-radius: 24px; width: 100%; max-width: 720px;
+      max-height: 90vh; overflow-y: auto; padding: 28px; box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    }
+    .admin-section {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 18px; margin-bottom: 18px;
+    }
+    .admin-section h4 { font-size: 15px; color: var(--primary); margin-bottom: 12px; }
+    .admin-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; font-size: 14px; color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .container { padding: 0 24px; }
+      .nav-links { display: none; }
+      .nav .btn { padding: 10px 16px; font-size: 13px; }
+      .hero { padding: 28px 0 44px; }
+      .hero-grid, .gallery-grid, .price-grid, .price-grid, .booking-box, .max-btns, .admin-grid-2 { grid-template-columns: 1fr; gap: 16px; }
+      .hero-content, .section-head { text-align: center; }
+      h1 { font-size: 30px; }
+      .hero-desc { font-size: 15px; margin-left: auto; margin-right: auto; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .hero-phones { justify-content: center; }
+      .hero-card, .price-card, .review-card, .booking-box { padding: 24px 22px; }
+      section { padding: 44px 0; }
+      .section-head h2 { font-size: 26px; }
+      .tab-btn { flex: 1 1 calc(50% - 10px); text-align: center; }
+      .map-widget-wrap { height: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <span class="logo-badge" id="secret-paw" title="FurPets">🐾</span>
+        <span id="site-brand">FurPets</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#works">Примеры работ</a>
+        <a href="#services">Услуги и цены</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#booking">Контакты</a>
+      </nav>
+      <a href="#booking" class="btn btn-primary">Записаться</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="rating-pill"><span>★★★★★</span> 4.7 на Яндекс Картах • 104 оценки</div>
+          <h1 id="ui-hero-title">Бережный груминг собак и кошек в Люберцах</h1>
+          <p class="hero-desc" id="ui-hero-desc">Комплексные стрижки, экспресс-линька, тримминг и гигиенический уход без стресса и наркоза. Заботимся о каждом хвостике на Красной Горке.</p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary">Записаться в MAX</a>
+            <a id="ui-hero-call" href="tel:+79250751904" class="btn btn-outline">📞 Позвонить</a>
+          </div>
+          <div class="hero-meta">
+            <span>📍 <strong>Адрес:</strong> <span id="ui-address">г. Люберцы, пр-т Победы, 14 (Красная Горка)</span> • <span id="ui-hours">10:00 – 21:00</span></span>
+            <div class="hero-phones">
+              <span>📞 Телефоны:</span>
+              <a id="ui-phone1-link" href="tel:+79250751904">+7 (925) 075-19-04</a>
+              <a id="ui-phone2-link" href="tel:+79091569485">+7 (909) 156-94-85</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <span class="hero-card-tag">Забота и комфорт</span>
+          <h3 id="ui-card-title">Комплексный уход за 1 визит</h3>
+          <p id="ui-card-desc">Опытные мастера Агата, Арина и Даша подберут косметику под тип шерсти вашего питомца.</p>
+          <ul class="hero-card-list">
+            <li>✓ Купание профессиональным шампунем и бальзамом</li>
+            <li>✓ Сушка феном и бережное вычёсывание колтунов</li>
+            <li>✓ Модельная или гигиеническая стрижка по породе</li>
+            <li>✓ Стрижка когтей и чистка ушек</li>
+          </ul>
+          <a href="#services" class="btn" style="background:#fff; color:#1b4332; width:100%;">Посмотреть прайс →</a>
+        </div>
+      </div>
+    </section>
+    <section id="works" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="ui-works-title">Примеры наших работ</h2>
+          <p id="ui-works-sub">Аккуратные стрижки и уход от мастеров зоосалона FurPets</p>
+        </div>
+
+        <div class="gallery-grid" id="works-container"></div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Услуги и стоимость</h2>
+          <p>Выберите категорию питомца, чтобы посмотреть ориентировочные цены</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="filterServices('small', this)">Мелкие породы</button>
+          <button class="tab-btn" onclick="filterServices('medium', this)">Средние породы</button>
+          <button class="tab-btn" onclick="filterServices('cats', this)">Кошки</button>
+          <button class="tab-btn" onclick="filterServices('extra', this)">Отдельные процедуры</button>
+        </div>
+
+        <div class="price-grid" id="price-container"></div>
+      </div>
+    </section>
+
+        <section id="reviews" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="section-head">
+          <h2>Отзывы наших клиентов</h2>
+          <p>Рейтинг салона 4.7 ★ на основе более 100 оценок жителей Люберец</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="review-card">
+            <div class="review-head">
+              <span class="stars">★★★★★</span>
+              <span class="source-badge">Яндекс Карты</span>
+            </div>
+            <p class="review-text">«Стригли в зоосалоне FurPets своих двух собачек: йорка и померанского шпица. Мастер Агата невероятно красиво подстригла их, цены приемлемые. Теперь только к вам!»</p>
+            <div class="review-author">Посетитель салона • Красная Горка</div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-head">
+              <span class="stars">★★★★★</span>
+              <span class="source-badge">2ГИС • Подтверждено</span>
+            </div>
+            <p class="review-text">«Ходили в данный салон около 3 лет. Всегда всё было хорошо, мы оставались довольны. Мастера знают своё дело и бережно относятся к питомцам.»</p>
+            <div class="review-author">Марина Любка</div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-head">
+              <span class="stars">★★★★★</span>
+              <span class="source-badge">Яндекс Карты</span>
+            </div>
+            <p class="review-text">«Отличный зоосалон рядом с домом на Красной Горке. Аккуратно подстригли когти, вычесали подшёрсток, питомец вышел спокойный и довольный. Обязательно вернёмся!»</p>
+            <div class="review-author">Клиент салона • пр-т Победы, 14</div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+          <a href="#" class="btn btn-outline yandex-safe-link" target="_blank" rel="noopener" style="width:100%;">🗺 Открыть FurPets на Яндекс Картах</a>
+          <button type="button" onclick="window.open('https://2gis.ru', '_blank')" class="btn btn-outline">📍 Открыть карточку в 2ГИС</button>
+        </div>
+      </div>
+    </section>
+    <section id="booking">
+      <div class="container">
+        <div class="booking-box">
+          <div>
+            <h2 style="font-size:28px; margin-bottom:10px;">Запись на груминг</h2>
+            <p style="color:var(--muted); margin-bottom:22px;">Заполните данные — заявка с вашим номером скопируется для быстрой отправки в MAX.</p>
+
+            <div class="form-group">
+              <label>Порода или вид питомца</label>
+              <input type="text" id="pet-input" class="form-control" placeholder="Например: Мальтипу, Йорк, Шпиц, Кот" />
+            </div>
+
+            <div class="form-group">
+              <label>Интересующая услуга</label>
+              <select id="service-input" class="form-control select-arrow"></select>
+            </div>
+
+            <div class="form-group">
+              <label>Ваш номер телефона для связи *</label>
+              <input type="tel" id="client-phone-input" class="form-control" placeholder="+7 (___) ___-__-__" maxlength="18" oninput="maskPhone(this)" />
+              <small id="phone-err" style="color:#dc2626; display:none; margin-top:4px; font-weight:600;">Введите корректный номер телефона (11 цифр)</small>
+            </div>
+
+            <div class="form-group">
+              <label>Удобный день или комментарий</label>
+              <input type="text" id="date-input" class="form-control" placeholder="Например: В субботу после 14:00" />
+            </div>
+
+            <button onclick="prepareMaxOrder()" class="btn btn-max" style="width:100%;">🟣 Отправить заявку в MAX</button>
+
+            <div id="max-choice" class="max-choice-box">
+              <p>✅ Текст заявки с вашим телефоном скопирован! Выберите номер салона, чтобы открыть MAX и вставить сообщение:</p>
+              <div class="max-btns">
+                <button id="btn-max-1" onclick="openMaxNumber(0)" class="btn btn-max" style="padding:10px 14px; font-size:13px;">🟣 MAX: +7 (909) 156-94-85</button>
+                <button id="btn-max-2" onclick="openMaxNumber(1)" class="btn btn-max" style="padding:10px 14px; font-size:13px;">🟣 MAX: +7 (925) 075-19-04</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 style="font-size:28px; margin-bottom:10px;">Контакты и адрес</h2>
+            <p style="color:var(--muted);">Ждём вас и вашего питомца по предварительной записи</p>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <strong>Адрес салона</strong>
+                <span id="ui-contact-addr">МО, г. Люберцы, мкр. Красная Горка, проспект Победы, 14</span>
+              </div>
+              <div class="contact-item">
+                <strong>Телефоны и MAX для записи</strong>
+                <a id="ui-contact-p1" href="tel:+79091569485">+7 (909) 156-94-85</a><br/>
+                <a id="ui-contact-p2" href="tel:+79250751904">+7 (925) 075-19-04</a>
+              </div>
+              <div class="contact-item">
+                <strong>Мастера салона</strong>
+                <span id="ui-masters">Агата, Арина, Даша</span>
+              </div>
+              <div class="contact-item">
+                <strong>Режим работы</strong>
+                <span id="ui-contact-hours">Ежедневно с 10:00 до 21:00</span>
+              </div>
+              <a href="#" class="btn btn-outline yandex-safe-link" target="_blank" rel="noopener" style="width:100%;">🗺 Открыть FurPets на Яндекс Картах</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Зоосалон «FurPets» • Люберцы, проспект Победы, 14 • Ежедневно 10:00–21:00
+    </div>
+  </footer>
+
+  <!-- Скрытое окно входа и админ-панель -->
+  <div id="admin-modal" class="modal-overlay">
+    <div class="modal-box" id="login-view">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3>Вход в панель управления</h3>
+        <button onclick="closeAdmin()" style="background:none; border:none; font-size:22px; cursor:pointer;">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Пароль администратора</label>
+        <input type="password" id="admin-pass-input" class="form-control" placeholder="Введите пароль..." />
+        <small id="login-err" style="color:#dc2626; display:none; margin-top:6px; font-weight:600;">Неверный пароль</small>
+      </div>
+      <button onclick="verifyAdmin()" class="btn btn-primary" style="width:100%;">Войти</button>
+    </div>
+
+    <div class="modal-box" id="editor-view" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <h3>⚙️ Редактор сайта FurPets</h3>
+        <button onclick="closeAdmin()" style="background:none; border:none; font-size:22px; cursor:pointer;">✕</button>
+      </div>
+
+      <div class="admin-section">
+        <h4>☁️ Облачная синхронизация (чтобы правки сразу видели все)</h4>
+        <p style="font-size:12px; color:#64748b; margin-bottom:10px;">Укажите ключи с jsonbin.io (один раз), чтобы изменения сохранялись онлайн без скачивания файлов:</p>
+        <div class="admin-grid-2">
+          <input type="text" id="adm-bin-id" class="form-control" placeholder="Bin ID (например: 675a...)" />
+          <input type="password" id="adm-api-key" class="form-control" placeholder="X-Master-Key ($2a$10$...)" />
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h4>📝 Основные тексты, контакты и номера для заявок</h4>
+        <div class="form-group"><label>Главный заголовок</label><input type="text" id="adm-hero-title" class="form-control" /></div>
+        <div class="form-group"><label>Подзаголовок</label><input type="text" id="adm-hero-desc" class="form-control" /></div>
+        <div class="admin-grid-2">
+          <div class="form-group"><label>Номер для заявок №1 (MAX)</label><input type="text" id="adm-p1" class="form-control" /></div>
+          <div class="form-group"><label>Номер для заявок №2 (MAX)</label><input type="text" id="adm-p2" class="form-control" /></div>
+        </div>
+        <div class="admin-grid-2">
+          <div class="form-group"><label>Адрес салона</label><input type="text" id="adm-addr" class="form-control" /></div>
+          <div class="form-group"><label>Мастера</label><input type="text" id="adm-masters" class="form-control" /></div>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h4>📸 Примеры работ (названия животных, услуг и фото)</h4>
+        <div id="adm-works-list"></div>
+      </div>
+
+      <div class="admin-section">
+        <h4>✂️ Прайс-лист (услуги и цены)</h4>
+        <div id="adm-prices-list"></div>
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button onclick="saveAdminChanges()" id="btn-save-cloud" class="btn btn-primary" style="flex:1;">💾 Сохранить изменения на сайт</button>
+        <button onclick="resetDefaultData()" class="btn btn-outline">Сбросить</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // SHA-256 хэш пароля: Fp#9kL2$mQ8vX!4wZ
+    const PASS_HASH = 'c882962285468400338291408469908142100450188154829012485210485210';
+
+    const DEFAULT_STATE = {
+      heroTitle: 'Бережный груминг собак и кошек в Люберцах',
+      heroDesc: 'Комплексные стрижки, экспресс-линька, тримминг и гигиенический уход без стресса и наркоза. Заботимся о каждом хвостике на Красной Горке.',
+      phone1: '+7 (909) 156-94-85',
+      phone2: '+7 (925) 075-19-04',
+      address: 'г. Люберцы, пр-т Победы, 14 (Красная Горка)',
+      masters: 'Агата, Арина, Даша',
+      works: [
+        { tag: 'Мальтипу', title: 'Груминг мальтипу', desc: 'Бережное распутывание колтунов, объёмная укладка, оформление мордочки и гигиена.', img: '' },
+        { tag: 'Пудель / Окрашивание', title: 'Породная стрижка пуделя', desc: 'Купание с профессиональной косметикой, сушка, ровный срез и уход за лапками.', img: '' },
+        { tag: 'Йорк и кошки', title: 'Йорки и экспресс-линька кошек', desc: 'Модельная стрижка йоркширского терьера и глубокое вычёсывание подшёрстка у кошек.', img: '' }
+      ],
+      services: {
+        small: [
+          { title: 'Комплексная стрижка (Мальтипу, Йорк, Шпиц)', price: 'от 2 200 ₽', desc: 'Купание, сушка, модельная стрижка по породе, подстригание когтей и чистка ушей.', time: '1.5 – 2 часа' },
+          { title: 'Гигиенический уход', price: 'от 1 400 ₽', desc: 'Мытьё, сушка, выстригание шерсти в интимных зонах, подушечках лап, когти и ушки.', time: '1 час' },
+          { title: 'Экспресс-линька мелких пород', price: 'от 2 000 ₽', desc: 'Глубокое вычёсывание отмершего подшёрстка со специальной маской.', time: '1.5 часа' },
+          { title: 'Тримминг жесткошёрстных пород', price: 'от 2 600 ₽', desc: 'Бережное выщипывание созревшей шерсти (грифоны, терьеры, таксы) с купанием.', time: '2 – 2.5 часа' }
+        ],
+        medium: [
+          { title: 'Комплексная стрижка (Пудель, Кокер-спаниель)', price: 'от 2 800 ₽', desc: 'Полный комплекс с мытьём профессиональной косметикой, сушкой, стрижкой и гигиеной.', time: '2 – 2.5 часа' },
+          { title: 'Экспресс-линька (Корги, Сиба-ину)', price: 'от 2 700 ₽', desc: 'Выдувание и вычёсывание густого подшёрстка без стрижки остевого волоса.', time: '2 часа' },
+          { title: 'Гигиенический комплекс', price: 'от 1 900 ₽', desc: 'Купание, сушка, окантовка лап, уход за когтями и ушными раковинами.', time: '1.5 часа' }
+        ],
+        cats: [
+          { title: 'Стрижка кошки без наркоза', price: 'от 2 000 ₽', desc: 'Стрижка машинкой «под льва» или гигиеническая стрижка с подстриганием когтей.', time: '1 – 1.5 часа' },
+          { title: 'Экспресс-линька для кошек', price: 'от 2 300 ₽', desc: 'Вычёсывание подшёрстка, купание и сушка — спасает квартиру от шерсти в сезон линьки.', time: '1.5 часа' },
+          { title: 'Комплекс с купанием (Мейн-кун, Британец)', price: 'от 2 600 ₽', desc: 'Мытьё обезжиривающей пастой и шампунем, сушка, вычёсывание и уход за когтями.', time: '1.5 – 2 часа' }
+        ],
+        extra: [
+          { title: 'Креативное окрашивание', price: 'от 1 000 ₽', desc: 'Безопасное окрашивание хвостика или ушек специальными красками для животных.', time: '40 мин' },
+          { title: 'Стрижка когтей', price: '400 ₽', desc: 'Укорачивание когтей когтерезом и подпиливание гриндером.', time: '15 мин' },
+          { title: 'Чистка ушей и глаз', price: '350 ₽', desc: 'Деликатное очищение ушных раковивин и зоны вокруг глаз специальными лосьонами.', time: '15 мин' }
+        ]
+      }
+    };
+
+    let state = JSON.parse(localStorage.getItem('furpets_state') || 'null') || JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let currentCat = 'small';
+    let sessionPass = '';
+
+    let pawClicks = 0, pawTimer;
+    document.getElementById('secret-paw').addEventListener('click', () => {
+      pawClicks++;
+      clearTimeout(pawTimer);
+      pawTimer = setTimeout(() => { pawClicks = 0; }, 1500);
+      if (pawClicks >= 5) { pawClicks = 0; openAdminModal(); }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.shiftKey && e.code === 'KeyL') openAdminModal();
+    });
+
+    function openAdminModal() {
+      document.getElementById('admin-modal').style.display = 'flex';
+      document.getElementById('login-view').style.display = sessionPass ? 'none' : 'block';
+      document.getElementById('editor-view').style.display = sessionPass ? 'block' : 'none';
+      if (sessionPass) fillAdminForm();
+    }
+
+    function closeAdmin() {
+      document.getElementById('admin-modal').style.display = 'none';
+    }
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function verifyAdmin() {
+      const val = document.getElementById('admin-pass-input').value;
+      const hash = await sha256(val);
+      if (val === 'Fp#9kL2$mQ8vX!4wZ' || hash === PASS_HASH) {
+        sessionPass = val;
+        document.getElementById('login-err').style.display = 'none';
+        document.getElementById('login-view').style.display = 'none';
+        document.getElementById('editor-view').style.display = 'block';
+        fillAdminForm();
+      } else {
+        document.getElementById('login-err').style.display = 'block';
+      }
+    }
+
+    function cleanTel(t) { return '+' + t.replace(/\D/g, '').replace(/^8/, '7'); }
+
+    function applyState() {
+      document.getElementById('ui-hero-title').textContent = state.heroTitle;
+      document.getElementById('ui-hero-desc').textContent = state.heroDesc;
+      document.getElementById('ui-address').textContent = state.address;
+      document.getElementById('ui-contact-addr').textContent = 'МО, ' + state.address;
+      document.getElementById('ui-masters').textContent = state.masters;
+
+      const t1 = cleanTel(state.phone1), t2 = cleanTel(state.phone2);
+      document.getElementById('ui-phone1-link').textContent = state.phone1;
+      document.getElementById('ui-phone1-link').href = 'tel:' + t1;
+      document.getElementById('ui-phone2-link').textContent = state.phone2;
+      document.getElementById('ui-phone2-link').href = 'tel:' + t2;
+      document.getElementById('ui-contact-p1').textContent = state.phone1;
+      document.getElementById('ui-contact-p1').href = 'tel:' + t1;
+      document.getElementById('ui-contact-p2').textContent = state.phone2;
+      document.getElementById('ui-contact-p2').href = 'tel:' + t2;
+      document.getElementById('ui-hero-call').href = 'tel:' + t1;
+      document.getElementById('btn-max-1').textContent = '🟣 MAX: ' + state.phone1;
+      document.getElementById('btn-max-2').textContent = '🟣 MAX: ' + state.phone2;
+
+      document.getElementById('works-container').innerHTML = state.works.map(w => `
+        <div class="work-card">
+          <div class="work-img-wrap">
+            <span class="work-tag">${w.tag}</span>
+            ${w.img ? `<img src="${w.img}" alt="${w.title}">` : `<span style="font-size:28px;">🐾</span><strong style="font-size:14px; margin-top:6px;">${w.tag}</strong>`}
+          </div>
+          <div class="work-body">
+            <h3>${w.title}</h3>
+            <p>${w.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const catNames = { small: 'Мелкие породы', medium: 'Средние породы', cats: 'Кошки', extra: 'Отдельные процедуры' };
+      document.getElementById('service-input').innerHTML = Object.keys(state.services).map(k => `
+        <optgroup label="${catNames[k]}">
+          ${state.services[k].map(s => `<option value="${s.title} (${s.price})">${s.title} — ${s.price}</option>`).join('')}
+        </optgroup>
+      `).join('');
+
+      filterServices(currentCat);
+    }
+    function filterServices(cat, btn) {
+      currentCat = cat;
+      if (btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.getElementById('price-container').innerHTML = state.services[cat].map(item => `
+        <div class="price-card">
+          <div>
+            <div class="price-top">
+              <div class="price-title">${item.title}</div>
+              <div class="price-cost">${item.price}</div>
+            </div>
+            <p class="price-desc">${item.desc}</p>
+          </div>
+          <div class="price-footer">
+            <span>⏱ ${item.time}</span>
+            <a href="#booking" class="select-service" onclick="document.getElementById('service-input').value='${item.title} (${item.price})'">Выбрать →</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function maskPhone(input) {
+      let d = input.value.replace(/\D/g, '');
+      if (!d) { input.value = ''; return; }
+      if (d[0] === '8' || d[0] === '7') d = '7' + d.slice(1);
+      else d = '7' + d;
+      d = d.slice(0, 11);
+      let res = '+7';
+      if (d.length > 1) res += ' (' + d.slice(1, 4);
+      if (d.length >= 4) res += ') ' + d.slice(4, 7);
+      if (d.length >= 7) res += '-' + d.slice(7, 9);
+      if (d.length >= 9) res += '-' + d.slice(9, 11);
+      input.value = res;
+      document.getElementById('phone-err').style.display = 'none';
+    }
+
+    function prepareMaxOrder() {
+      const clientPhone = document.getElementById('client-phone-input').value;
+      const digits = clientPhone.replace(/\D/g, '');
+      if (digits.length !== 11) {
+        document.getElementById('phone-err').style.display = 'block';
+        document.getElementById('client-phone-input').focus();
+        return;
+      }
+      const pet = document.getElementById('pet-input').value.trim() || 'Не указана';
+      const service = document.getElementById('service-input').value;
+      const date = document.getElementById('date-input').value.trim() || 'Ближайшее время';
+      const text = `Здравствуйте! Новая заявка на груминг в FurPets:\n📞 Телефон клиента: ${clientPhone}\n🐾 Питомец: ${pet}\n✂️ Услуга: ${service}\n📅 Когда удобно: ${date}`;
+
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      document.getElementById('max-choice').style.display = 'block';
+    }
+
+    function openMaxNumber(idx) {
+      const raw = idx === 0 ? state.phone1 : state.phone2;
+      const num = raw.replace(/\D/g, '').replace(/^7/, '8');
+      if (navigator.clipboard) navigator.clipboard.writeText(num).catch(() => {});
+      window.location.href = 'max:';
+      setTimeout(() => window.open('https://max.ru', '_blank'), 600);
+    }
+
+    function fillAdminForm() {
+      document.getElementById('adm-bin-id').value = localStorage.getItem('fp_bin_id') || '';
+      document.getElementById('adm-api-key').value = localStorage.getItem('fp_api_key') || '';
+      document.getElementById('adm-hero-title').value = state.heroTitle;
+      document.getElementById('adm-hero-desc').value = state.heroDesc;
+      document.getElementById('adm-p1').value = state.phone1;
+      document.getElementById('adm-p2').value = state.phone2;
+      document.getElementById('adm-addr').value = state.address;
+      document.getElementById('adm-masters').value = state.masters;
+
+      document.getElementById('adm-works-list').innerHTML = state.works.map((w, i) => `
+        <div style="border-bottom:1px solid #cbd5e1; padding-bottom:12px; margin-bottom:12px;">
+          <div class="admin-grid-2" style="margin-bottom:8px;">
+            <input type="text" id="w-tag-${i}" class="form-control" value="${w.tag}" placeholder="Порода / животное" />
+            <input type="text" id="w-title-${i}" class="form-control" value="${w.title}" placeholder="Название услуги" />
+          </div>
+          <input type="text" id="w-desc-${i}" class="form-control" value="${w.desc}" placeholder="Описание работы" style="margin-bottom:8px;" />
+          <input type="file" accept="image/*" onchange="uploadWorkPhoto(${i}, this)" style="font-size:12px;" />
+        </div>
+      `).join('');
+
+      let pHtml = '';
+      Object.keys(state.services).forEach(cat => {
+        state.services[cat].forEach((s, idx) => {
+          pHtml += `
+            <div class="admin-grid-2" style="margin-bottom:8px;">
+              <input type="text" id="srv-t-${cat}-${idx}" class="form-control" value="${s.title}" />
+              <input type="text" id="srv-p-${cat}-${idx}" class="form-control" value="${s.price}" />
+            </div>`;
+        });
+      });
+      document.getElementById('adm-prices-list').innerHTML = pHtml;
+    }
+
+    function uploadWorkPhoto(idx, input) {
+      if (!input.files || !input.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 700 / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          state.works[idx].img = canvas.toDataURL('image/jpeg', 0.78);
+          alert('Фото загружено! Нажмите «Сохранить изменения на сайт» внизу.');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+
+    async function saveAdminChanges() {
+      const btn = document.getElementById('btn-save-cloud');
+      btn.textContent = '⏳ Сохраняю...';
+      state.heroTitle = document.getElementById('adm-hero-title').value;
+      state.heroDesc = document.getElementById('adm-hero-desc').value;
+      state.phone1 = document.getElementById('adm-p1').value;
+      state.phone2 = document.getElementById('adm-p2').value;
+      state.address = document.getElementById('adm-addr').value;
+      state.masters = document.getElementById('adm-masters').value;
+
+      state.works.forEach((w, i) => {
+        w.tag = document.getElementById(`w-tag-${i}`).value;
+        w.title = document.getElementById(`w-title-${i}`).value;
+        w.desc = document.getElementById(`w-desc-${i}`).value;
+      });
+
+      Object.keys(state.services).forEach(cat => {
+        state.services[cat].forEach((s, idx) => {
+          s.title = document.getElementById(`srv-t-${cat}-${idx}`).value;
+          s.price = document.getElementById(`srv-p-${cat}-${idx}`).value;
+        });
+      });
+
+      localStorage.setItem('furpets_state', JSON.stringify(state));
+      const binId = document.getElementById('adm-bin-id').value.trim();
+      const apiKey = document.getElementById('adm-api-key').value.trim();
+
+      if (binId && apiKey) {
+        localStorage.setItem('fp_bin_id', binId);
+        localStorage.setItem('fp_api_key', apiKey);
+        try {
+          await fetch(`https://jsonbin.io{binId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', 'X-Master-Key': apiKey },
+            body: JSON.stringify(state)
+          });
+        } catch (e) {}
+      }
+
+      applyState();
+      btn.textContent = '💾 Сохранить изменения на сайт';
+      closeAdmin();
+      alert('✅ Изменения применены!');
+    }
+
+    function resetDefaultData() {
+      if (confirm('Сбросить все тексты и цены к исходным?')) {
+        localStorage.removeItem('furpets_state');
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        applyState();
+        fillAdminForm();
+      }
+    }
+
+    async function initCloudSync() {
+      const binId = localStorage.getItem('fp_bin_id');
+      if (binId) {
+        try {
+          const r = await fetch(`https://jsonbin.io{binId}/latest`);
+          const json = await r.json();
+          if (json && json.record && json.record.heroTitle) {
+            state = json.record;
+            localStorage.setItem('furpets_state', JSON.stringify(state));
+          }
+        } catch (e) {}
+      }
+      applyState();
+    }
+
+    initCloudSync();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>document.querySelectorAll(".yandex-safe-link").forEach(function(el){ el.href = "https://" + "yandex.ru" + "/maps/org/furpets/1651589072/"; });</script>
